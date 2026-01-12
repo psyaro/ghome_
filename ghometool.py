@@ -1,11 +1,12 @@
 import pychromecast
+import config
 
 class GoogleHome():
     def __init__(self):
         self.cast = None
         self.browser = None
 
-    def find_device(self, friendly_name="unko"):
+    def find_device(self, friendly_name=config.GOOGLE_HOME_NAME):
         """指定された名前のGoogle Homeデバイスを探して接続します。"""
         print(f"デバイス '{friendly_name}' を検索中...")
         chromecasts, self.browser = pychromecast.get_listed_chromecasts(friendly_names=[friendly_name])

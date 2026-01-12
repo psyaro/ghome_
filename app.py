@@ -9,11 +9,16 @@ from ghometool import GoogleHome
 import requests
 
 # --- 設定 ---
-# ここでお使いのGoogle Homeの名前に変更してください
-GOOGLE_HOME_NAME = "unko" 
+# config.pyから個人情報を読み込み
+try:
+    from config import SECRET_KEY, GOOGLE_HOME_NAME, LOCATION_API_HOST, LOCATION_API_PORT
+except ImportError:
+    print("エラー: config.pyが見つかりません。")
+    print("config.example.pyをconfig.pyにコピーして、設定を行ってください。")
+    sys.exit(1)
 
 app = Flask(__name__)
-app.secret_key = 'super secret key' # flashメッセージのために必要
+app.secret_key = SECRET_KEY
 CORS(app)  # CORS設定を追加
 
 # グローバルにGoogleHomeインスタンスを保持
@@ -99,7 +104,7 @@ def location_check():
         start_time = four_hours_ago.strftime('%Y-%m-%dT%H:%M')
         end_time = two_minutes_later.strftime('%Y-%m-%dT%H:%M')
         
-        api_url = f"http://100.100.179.126:5143/api/locations?start_datetime={start_time}&end_datetime={end_time}"
+        api_url = f"http://{LOCATION_API_HOST}:{LOCATION_API_PORT}/api/locations?start_datetime={start_time}&end_datetime={end_time}"
         response = requests.get(api_url)
         
         if response.status_code == 200:
